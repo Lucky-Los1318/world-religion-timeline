@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Religion Timeline</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    .sub { margin: 0 0 20px; color: var(--muted); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    button, select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    button:hover, button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .year-readout {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 4px 0 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .hint { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+    .card-body { min-width: 0; flex: 1; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .badge {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      color: #e2e8f0;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.08rem; }
+    .card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>World Religion Timeline</h1>
+    <p class="sub">Pick any topic to fit the slider to its span, highlight its era, and browse matching entries with images.</p>
+
+    <div class="panel">
+      <div class="row" id="eraButtons"></div>
+      <div class="year-readout" id="yearReadout">622 CE</div>
+      <input id="yearSlider" type="range" min="0" max="1000" step="1" value="650" />
+      <div class="row" style="margin-top: 12px; margin-bottom: 0; align-items: center;">
+        <label for="traditionFilter" style="color: var(--muted); font-size: 0.88rem;">Topic:</label>
+        <select id="traditionFilter">
+          <option value="ALL">All topics</option>
+        </select>
+      </div>
+      <div class="hint" id="windowHint"></div>
+    </div>
+
+    <div id="eventsList"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
