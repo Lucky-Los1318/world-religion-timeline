@@ -1,130 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Religion Timeline</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px 48px;
-    }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 1.75rem; }
-    .sub { margin: 0 0 20px; color: var(--muted); }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    button, select {
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    button:hover, button.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .year-readout {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin: 4px 0 8px;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .hint { color: var(--muted); font-size: 0.84rem; margin-top: 6px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .thumb {
-      width: 84px;
-      height: 84px;
-      border-radius: 10px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: #0f172a;
-    }
-    .card-body { min-width: 0; flex: 1; }
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .badge {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 9px;
-      color: #e2e8f0;
-    }
-    .card h2 { margin: 0 0 6px; font-size: 1.08rem; }
-    .card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Religion, Civilization and Empire Timeline</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--text:#1d1b18;--muted:#6b655c;--accent:#9a4f1c}
+@media(prefers-color-scheme:dark){:root{--bg:#141311;--card:#201e1b;--text:#f1ede6;--muted:#a8a196;--accent:#e89a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:0 14px 40px}
+h1{font-size:1.4rem;margin:18px 0 4px}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+button{border:1px solid var(--muted);background:none;color:var(--text);border-radius:99px;padding:7px 14px;white-space:nowrap;font:inherit}
+button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--muted);background:var(--card);color:var(--text);font:inherit}
+article{background:var(--card);border-radius:14px;margin:14px 0;overflow:hidden}
+img{display:block;width:100%;height:220px;object-fit:contain;background:#0002}
+.b{padding:12px 16px}.y{color:var(--accent);font-weight:700}
+h2{font-size:1.1rem;margin:2px 0 6px}p{margin:0;color:var(--muted)}
+.nav{display:flex;gap:10px;align-items:center;margin-top:10px}.nav input{flex:1;padding:0;accent-color:var(--accent)}#now{font-size:.9rem;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}article{scroll-margin-top:190px}
+a{display:inline-block;margin-top:8px;color:var(--accent)}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>World Religion Timeline</h1>
-    <p class="sub">Pick any topic to fit the slider to its span, highlight its era, and browse matching entries with images.</p>
+<main>
+<h1>Religions, Civilizations and Empires</h1>
+<div class="bar">
+<div class="chips" id="chips"></div>
+<input id="q" type="search" placeholder="Search (Rome, Buddha, pope…)">
+<div class="nav"><button id="prev" aria-label="Previous">◀</button><input id="slide" type="range" min="0" step="1" value="0" aria-label="Step through entries"><button id="next" aria-label="Next">▶</button></div>
+<div id="now"></div><small id="note"></small>
+</div>
+<div id="list"></div>
+</main>
+<script>
+// year (negative = BCE), type, title, Wikipedia article, summary. Dates are approximate.
+const BASE=[
+[-9500,"Civilization","Göbekli Tepe","Göbekli Tepe","Monumental ritual site built before writing."],
+[-3500,"Civilization","Sumer","Sumer","City-states in Mesopotamia; early writing follows."],
+[-3100,"Civilization","Ancient Egypt unified","Ancient Egypt","Upper and Lower Egypt come under one ruler."],
+[-2600,"Civilization","Indus Valley cities","Indus Valley Civilisation","Planned cities such as Mohenjo-daro flourish."],
+[-2000,"Civilization","Minoan palaces","Minoan civilization","Palace culture on Crete."],
+[-1600,"Civilization","Shang China","Shang dynasty","Bronze Age dynasty with early Chinese writing."],
+[-1200,"Civilization","Olmec","Olmecs","Early major civilization of Mexico."],
+[-2334,"Empire","Akkadian Empire","Akkadian Empire","Sargon unites much of Mesopotamia."],
+[-1894,"Empire","Babylon rises","Babylon","Later the seat of Hammurabi’s empire."],
+[-911,"Empire","Neo-Assyrian Empire","Neo-Assyrian Empire","Dominant power of the Near East."],
+[-550,"Empire","Persian Empire","Achaemenid Empire","Founded by Cyrus the Great."],
+[-336,"Empire","Alexander the Great","Alexander the Great","Takes the throne, then conquers to India."],
+[-322,"Empire","Maurya Empire","Maurya Empire","Unites much of India; Ashoka later backs Buddhism."],
+[-221,"Empire","Qin unifies China","Qin dynasty","First imperial dynasty."],
+[-27,"Empire","Roman Empire","Roman Empire","Augustus becomes the first emperor."],
+[330,"Empire","Byzantine Empire","Byzantine Empire","Constantinople becomes an imperial capital."],
+[661,"Empire","Umayyad Caliphate","Umayyad Caliphate","Islamic empire reaching from Spain to Central Asia."],
+[800,"Empire","Charlemagne crowned","Charlemagne","Crowned emperor in Rome."],
+[1206,"Empire","Mongol Empire","Mongol Empire","Genghis Khan is proclaimed ruler."],
+[1299,"Empire","Ottoman Empire","Ottoman Empire","Begins in Anatolia and lasts into the 1920s."],
+[1428,"Empire","Aztec Empire","Aztec Empire","Triple Alliance takes power."],
+[1438,"Empire","Inca Empire","Inca Empire","Rapid expansion along the Andes."],
+[1526,"Empire","Mughal Empire","Mughal Empire","Founded by Babur in India."]
+].map(a=>({year:a[0],type:a[1],title:a[2],wiki:a[3],summary:a[4]}));
 
-    <div class="panel">
-      <div class="row" id="eraButtons"></div>
-      <div class="year-readout" id="yearReadout">622 CE</div>
-      <input id="yearSlider" type="range" min="0" max="1000" step="1" value="650" />
-      <div class="row" style="margin-top: 12px; margin-bottom: 0; align-items: center;">
-        <label for="traditionFilter" style="color: var(--muted); font-size: 0.88rem;">Topic:</label>
-        <select id="traditionFilter">
-          <option value="ALL">All topics</option>
-        </select>
-      </div>
-      <div class="hint" id="windowHint"></div>
-    </div>
+let all=BASE,type="All";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=y=>y<0?`${(-y).toLocaleString()} BCE`:`${y} CE`;
 
-    <div id="eventsList"></div>
-  </div>
+const plain=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+// one word per BASE entry, in order: skips it if events.json already covers it
+const KEYS="gobekli,sumerian|sumer,egypt,indus,minoan,shang,olmec,akkadian,babylon,assyrian,persian,alexander,maurya,qin,roman empire,byzantine,umayyad,charlemagne,mongol,ottoman,aztec,inca,mughal".split(",").map(k=>"(?:"+k+")");
 
-  <script src="app.js"></script>
+async function photo(ev){
+  const api="https://en.wikipedia.org/w/api.php?origin=*&action=query&format=json&prop=pageimages|extracts&exintro=1&explaintext=1&exsentences=4&exlimit=max&piprop=thumbnail&pithumbsize=640&redirects=1&";
+  let name=ev.wiki||ev.title.replace(/\(.*?\)|—.*$/g,"").trim();
+  if(ev.type==="Pope"&&!/pope|saint/i.test(name))name="Pope "+name;
+  let out={src:ev.image};
+  for(const q of["titles=","generator=search&gsrlimit=3&gsrsearch="]){
+    const d=await(await fetch(api+q+encodeURIComponent(name))).json();
+    const p=Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index).find(p=>p.thumbnail||p.extract);
+    if(p){out={src:ev.image||p.thumbnail?.source,text:p.extract};break}
+  }
+  return out;
+}
+const seen=new IntersectionObserver(es=>es.forEach(async e=>{
+  if(!e.isIntersecting)return;
+  seen.unobserve(e.target);
+  const img=e.target.querySelector("img");
+  try{
+    const {src,text}=await photo(e.target.ev);
+    if(text&&text.length>(e.target.ev.summary||"").length)e.target.querySelector("p").textContent=text;
+    if(src){img.src=src;return}
+  }catch{}
+  img.remove();
+}),{rootMargin:"400px"});
+
+function go(i,jump=true){
+  const c=$("list").children;
+  i=Math.max(0,Math.min(c.length-1,i));
+  $("slide").value=i;
+  const ev=c[i]?.ev;
+  $("now").textContent=ev?`${i+1} of ${c.length} · ${ev.when||fmt(ev.year)} · ${ev.title}`:"No matches";
+  if(jump&&c[i])c[i].scrollIntoView();
+}
+$("slide").oninput=()=>go(+$("slide").value);
+$("prev").onclick=()=>go(+$("slide").value-1);
+$("next").onclick=()=>go(+$("slide").value+1);
+function around(ev){
+  const n=all.filter(o=>o!==ev&&o.type!==ev.type&&Math.abs(o.year-ev.year)<=60).sort((a,b)=>Math.abs(a.year-ev.year)-Math.abs(b.year-ev.year)).slice(0,3);
+  return n.length?`<p><small>Around this time: ${n.map(o=>esc(o.title)).join("; ")}</small></p>`:"";
+}
+function draw(){
+  const q=$("q").value.toLowerCase();
+  $("list").innerHTML="";
+  all.filter(e=>(type==="All"||e.type===type)&&`${e.title} ${e.summary} ${e.tradition||""}`.toLowerCase().includes(q))
+  .forEach(ev=>{
+    const a=document.createElement("article");
+    a.innerHTML=`<img alt="${esc(ev.title)}"><div class="b"><div class="y">${esc(ev.when||fmt(ev.year))} · ${esc(ev.tradition||ev.type)}</div><h2>${esc(ev.title)}</h2><p>${esc(ev.summary)}</p>${around(ev)}<a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(ev.wiki||ev.title)}" target="_blank">Read more</a></div>`;
+    a.ev=ev;$("list").append(a);seen.observe(a);
+  });
+  $("slide").max=Math.max(0,$("list").children.length-1);
+  go(0,false);
+}
+["All","Religion","Bible","People","Civilization","Empire","War","Ruler","Pope","President"].forEach(t=>{
+  const b=document.createElement("button");
+  b.textContent=t;b.className=t===type?"on":"";
+  b.onclick=()=>{type=t;[...$("chips").children].forEach(c=>c.className=c===b?"on":"");draw();scrollTo(0,0)};
+  $("chips").append(b);
+});
+$("q").oninput=draw;
+
+async function load(){
+  try{
+    const d=await(await fetch("events.json")).json();
+    const mine=(Array.isArray(d)?d:d.events).map(e=>{
+      const v=Object.values(e).filter(x=>typeof x==="string");
+      const has=t=>v.includes(t);
+      const type=has("Empire")?"Empire":has("Civilization")?"Civilization":has("Pope")?"Pope":has("US President")?"President":has("Ruler")?"Ruler":has("Deep Time")?"Deep Time":"Religion";
+      return {...e,year:Number(e.year),type,when:v.find(x=>x.length<40&&/\d.*\b(BCE|CE|century)\b|\b(BCE|CE)\b.*\d/.test(x))};
+    });
+    const titles=mine.map(e=>plain(e.title));
+    all=[...mine,...BASE.filter(b=>!titles.some(t=>new RegExp("\\b"+KEYS[BASE.indexOf(b)]+"\\b").test(t)))];
+  }catch{}
+  try{
+    for(const [year,type,title,wiki,summary,key] of await(await fetch("history.json")).json()){
+      const re=new RegExp("\\b(?:"+key+")\\b");
+      const dup=all.filter(e=>re.test(plain(e.title)));
+      all=all.filter(e=>!dup.includes(e));
+      all.push({year,type,title,wiki,summary,image:dup.find(e=>e.image)?.image});
+    }
+  }catch{}
+  all.sort((a,b)=>a.year-b.year);
+  unique();draw();
+  await Promise.all([
+    wiki("War",`VALUES ?c{wd:Q178561 wd:Q198} ?x wdt:P31 ?c; wikibase:sitelinks ?n. FILTER(?n>30) ?x wdt:P585|wdt:P580 ?d.`),
+    wiki("Ruler",`?x wikibase:sitelinks ?n. FILTER(?n>70) ?x wdt:P31 wd:Q5; p:P39 ?s. ?s ps:P39 ?o; pq:P580 ?d. ?o wdt:P279* wd:Q116.`)
+  ]);
+  unique();draw();
+}
+// drops repeats by name, ignoring "Pope"/"King" prefixes; the first one wins
+function unique(){
+  const seen=new Set();
+  all=all.filter(e=>{const k=plain(e.title).replace(/^(pope|king|queen|saint) /,"");return !seen.has(k)&&seen.add(k)});
+  all.sort((a,b)=>a.year-b.year);
+}
+async function wiki(type,where){
+  try{
+    const q=`SELECT ?x ?xLabel ?xDescription (MIN(?d) AS ?date) WHERE{${where} SERVICE wikibase:label{bd:serviceParam wikibase:language "en".}} GROUP BY ?x ?xLabel ?xDescription`;
+    const r=await(await fetch("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q))).json();
+    for(const b of r.results.bindings)all.push({type,title:b.xLabel.value,year:parseInt(b.date.value),summary:b.xDescription?.value||""});
+  }catch{$("note").textContent="Some wars or monarchs didn’t load. Refresh to retry."}
+}
+load();
+</script>
 </body>
 </html>
