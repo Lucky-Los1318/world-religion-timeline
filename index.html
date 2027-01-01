@@ -1,179 +1,410 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>World Religion, Civilization and Empire Timeline</title>
-<style>
-:root{--bg:#f7f5f0;--card:#fff;--text:#1d1b18;--muted:#6b655c;--accent:#9a4f1c}
-@media(prefers-color-scheme:dark){:root{--bg:#141311;--card:#201e1b;--text:#f1ede6;--muted:#a8a196;--accent:#e89a5c}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:0 14px 40px}
-h1{font-size:1.4rem;margin:18px 0 4px}
-.bar{position:sticky;top:0;background:var(--bg);padding:10px 0}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
-button{border:1px solid var(--muted);background:none;color:var(--text);border-radius:99px;padding:7px 14px;white-space:nowrap;font:inherit}
-button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--muted);background:var(--card);color:var(--text);font:inherit}
-article{background:var(--card);border-radius:14px;margin:14px 0;overflow:hidden}
-img{display:block;width:100%;height:220px;object-fit:contain;background:#0002}
-.b{padding:12px 16px}.y{color:var(--accent);font-weight:700}
-h2{font-size:1.1rem;margin:2px 0 6px}p{margin:0;color:var(--muted)}
-.nav{display:flex;gap:10px;align-items:center;margin-top:10px}.nav input{flex:1;padding:0;accent-color:var(--accent)}#now{font-size:.9rem;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}article{scroll-margin-top:190px}
-a{display:inline-block;margin-top:8px;color:var(--accent)}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gran Turismo 7 Tune Database</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0e1014; color: #f3f5f8; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; background: #161922; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #262c3a; }
+    .tab-btn { position: relative; height: 84px; border: 1px solid #2b3140; border-radius: 10px; overflow: hidden; cursor: pointer; background: #1e2330; color: #fff; font-weight: 700; font-size: 0.95rem; padding: 8px; }
+    .tab-btn.active { border-color: #e63946; box-shadow: 0 0 0 1px #e63946; }
+    .tab-btn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42; }
+    .tab-btn span { position: relative; z-index: 1; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
+    main { max-width: 1180px; margin: 0 auto; padding: 16px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    button.pill { background: #1b202d; color: #f3f5f8; border: 1px solid #2e3648; border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 0.9rem; }
+    button.pill.active { background: #e63946; border-color: #e63946; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .card { background: #161922; border: 1px solid #262c3a; border-radius: 10px; padding: 12px; cursor: pointer; }
+    .card:hover { border-color: #e63946; }
+    .card img { width: 100%; height: 116px; object-fit: contain; background: #0b0d11; border-radius: 6px; margin-bottom: 8px; }
+    .card h4 { margin: 4px 0; font-size: 0.98rem; }
+    .pp { color: #f4a261; font-weight: 700; font-size: 0.9rem; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; background: #161922; border: 1px solid #262c3a; border-radius: 10px; padding: 12px; }
+    .controls label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: #b8c0d0; }
+    .controls select, .controls input { background: #0b0d11; color: #f3f5f8; border: 1px solid #2e3648; border-radius: 6px; padding: 8px; font-size: 0.92rem; }
+    pre { background: #0b0d11; border: 1px solid #262c3a; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.84rem; line-height: 1.45; }
+    h2 { margin: 16px 0 10px; font-size: 1.15rem; }
+    .tab-btn svg{display:block;margin:0 auto 4px;width:64px;height:36px}
+  .card svg,.hero svg{width:100%;max-width:460px;background:#0b0d11;border-radius:6px}
+  .badge{display:grid;place-items:center;height:90px;border:2px solid #e63946;border-radius:45px;font-weight:800;text-align:center}
+  .search{width:100%;padding:10px;margin-bottom:12px;background:#0b0d11;color:#fff;border:1px solid #2e3648;border-radius:8px;font-size:1rem}
+  table{width:100%;border-collapse:collapse;margin-bottom:14px}td{padding:6px;border-bottom:1px solid #262c3a}td+td{text-align:right}
+    @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;1,700&display=swap');
+  body{background:linear-gradient(160deg,#07080c,#141827 60%,#220a10) fixed;font-family:'Chakra Petch',system-ui,sans-serif}
+  .tabs{grid-template-columns:repeat(4,1fr);gap:6px;border-bottom:6px solid;border-image:repeating-linear-gradient(90deg,#fff 0 12px,#111 12px 24px) 6}
+  .tab-btn{transform:skewX(-6deg);text-transform:uppercase;font-style:italic;font-family:inherit;font-size:.8rem;padding:4px}
+  .tab-btn.active{background:linear-gradient(135deg,#e63946,#7a0f1a);box-shadow:0 0 14px #e63946}
+  h2{text-transform:uppercase;font-style:italic;border-left:6px solid #e63946;padding-left:10px}
+  .card{border-left:4px solid #e63946;transition:transform .1s}.card:active{transform:scale(.97);box-shadow:0 0 16px #e63946}
+  .pp{color:#ffd60a}
+  .hero{position:relative;min-height:150px;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#0b0d11 0 14px,#11141c 14px 28px);border-radius:6px;overflow:hidden;text-align:center;color:#8c95a8}
+  .card .hero img,.hero img{width:100%;height:180px;object-fit:cover;margin:0}
+  .hero a{position:absolute;right:0;bottom:0;background:#000b;color:#fff;font-size:.6rem;padding:2px 5px;max-width:100%}
+    .lights{display:flex;justify-content:center;gap:10px;padding:8px;background:#000}
+  .lights i{width:16px;height:16px;border-radius:50%;background:#e10600;box-shadow:0 0 12px #e10600;animation:go 4s forwards}
+  .lights i:nth-child(2){animation-delay:.25s}.lights i:nth-child(3){animation-delay:.5s}.lights i:nth-child(4){animation-delay:.75s}
+  @keyframes go{0%,60%{background:#e10600}61%,100%{background:#19e05a;box-shadow:0 0 12px #19e05a}}
+  .tabs{border-image:repeating-linear-gradient(90deg,#e10600 0 16px,#fff 16px 32px) 6}
+  .card{background:linear-gradient(110deg,#1b1f2c 70%,#3a0d14 70%)}
+  .tab-btn img.gt3{position:static;display:block;width:100%;height:36px;object-fit:cover;opacity:1;margin-bottom:4px}
+  </style>
 </head>
 <body>
-<main>
-<h1>Religions, Civilizations and Empires</h1>
-<div class="bar">
-<div class="chips" id="chips"></div>
-<input id="q" type="search" placeholder="Search (Rome, Buddha, pope…)">
-<div class="nav"><button id="prev" aria-label="Previous">◀</button><input id="slide" type="range" min="0" step="1" value="0" aria-label="Step through entries"><button id="next" aria-label="Next">▶</button></div>
-<div id="now"></div><small id="note"></small>
-</div>
-<div id="list"></div>
-</main>
-<script>
-// year (negative = BCE), type, title, Wikipedia article, summary. Dates are approximate.
-const BASE=[
-[-9500,"Civilization","Göbekli Tepe","Göbekli Tepe","Monumental ritual site built before writing."],
-[-3500,"Civilization","Sumer","Sumer","City-states in Mesopotamia; early writing follows."],
-[-3100,"Civilization","Ancient Egypt unified","Ancient Egypt","Upper and Lower Egypt come under one ruler."],
-[-2600,"Civilization","Indus Valley cities","Indus Valley Civilisation","Planned cities such as Mohenjo-daro flourish."],
-[-2000,"Civilization","Minoan palaces","Minoan civilization","Palace culture on Crete."],
-[-1600,"Civilization","Shang China","Shang dynasty","Bronze Age dynasty with early Chinese writing."],
-[-1200,"Civilization","Olmec","Olmecs","Early major civilization of Mexico."],
-[-2334,"Empire","Akkadian Empire","Akkadian Empire","Sargon unites much of Mesopotamia."],
-[-1894,"Empire","Babylon rises","Babylon","Later the seat of Hammurabi’s empire."],
-[-911,"Empire","Neo-Assyrian Empire","Neo-Assyrian Empire","Dominant power of the Near East."],
-[-550,"Empire","Persian Empire","Achaemenid Empire","Founded by Cyrus the Great."],
-[-336,"Empire","Alexander the Great","Alexander the Great","Takes the throne, then conquers to India."],
-[-322,"Empire","Maurya Empire","Maurya Empire","Unites much of India; Ashoka later backs Buddhism."],
-[-221,"Empire","Qin unifies China","Qin dynasty","First imperial dynasty."],
-[-27,"Empire","Roman Empire","Roman Empire","Augustus becomes the first emperor."],
-[330,"Empire","Byzantine Empire","Byzantine Empire","Constantinople becomes an imperial capital."],
-[661,"Empire","Umayyad Caliphate","Umayyad Caliphate","Islamic empire reaching from Spain to Central Asia."],
-[800,"Empire","Charlemagne crowned","Charlemagne","Crowned emperor in Rome."],
-[1206,"Empire","Mongol Empire","Mongol Empire","Genghis Khan is proclaimed ruler."],
-[1299,"Empire","Ottoman Empire","Ottoman Empire","Begins in Anatolia and lasts into the 1920s."],
-[1428,"Empire","Aztec Empire","Aztec Empire","Triple Alliance takes power."],
-[1438,"Empire","Inca Empire","Inca Empire","Rapid expansion along the Andes."],
-[1526,"Empire","Mughal Empire","Mughal Empire","Founded by Babur in India."]
-].map(a=>({year:a[0],type:a[1],title:a[2],wiki:a[3],summary:a[4]}));
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i></div><nav class="tabs"><button class="tab-btn active" data-tab="tracks"><svg viewBox="0 0 120 52"><path d="M20 40C5 30 15 8 35 12s20 16 40 6 40-6 38 12-30 8-48 14-30 6-45-4z" fill="none" stroke="#e63946" stroke-width="5"/></svg><span>Tracks</span></button><button class="tab-btn" data-tab="brands"><svg viewBox="0 0 120 52"><g transform="translate(34 6) rotate(-18)"><g><path d="M0 0h30v21H0z" fill="#fff"/><path d="M0 0h10v7H0zM20 0h10v7H20zM10 7h10v7H10zM0 14h10v7H0zM20 14h10v7H20z" fill="#111"/><path d="M0 0v46" stroke="#e63946" stroke-width="4"/></g></g><g transform="translate(86 6) rotate(18) scale(-1 1)"><g><path d="M0 0h30v21H0z" fill="#fff"/><path d="M0 0h10v7H0zM20 0h10v7H20zM10 7h10v7H10zM0 14h10v7H0zM20 14h10v7H20z" fill="#111"/><path d="M0 0v46" stroke="#e63946" stroke-width="4"/></g></g></svg><span>Brands</span></button><button class="tab-btn" data-tab="class"><svg viewBox="0 0 120 52"><path d="M6 12h22v4H6zM14 16h4v14h-4z" fill="#e63946"/><path d="M4 38l6-10 22-4 18-12h30l20 14 18 4v10h-12a10 10 0 0 0-20 0H42a10 10 0 0 0-20 0H4z" fill="#b8c0d0"/><circle cx="32" cy="42" r="8" fill="#e63946"/><circle cx="96" cy="42" r="8" fill="#e63946"/></svg><span>Class</span></button><button class="tab-btn" data-tab="race"><svg viewBox="0 0 120 52"><path d="M40 4v46" stroke="#fff" stroke-width="5"/><path d="M42 6h46v28H42z" fill="#fff"/><path d="M42 6h15v14H42zM72 6h16v14H72zM57 20h15v14H57z" fill="#e63946"/></svg><span>Races</span></button></nav>
+  <main id="app"></main>
 
-let all=BASE,type="All";
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmt=y=>y<0?`${(-y).toLocaleString()} BCE`:`${y} CE`;
+  <script>
+    const DATA = {
+      tires: [
+        { code: "CH", name: "Comfort: Hard", group: "Comfort", wet_usable: false },
+        { code: "CM", name: "Comfort: Medium", group: "Comfort", wet_usable: false },
+        { code: "CS", name: "Comfort: Soft", group: "Comfort", wet_usable: false },
+        { code: "SH", name: "Sports: Hard", group: "Sports", wet_usable: true },
+        { code: "SM", name: "Sports: Medium", group: "Sports", wet_usable: true },
+        { code: "SS", name: "Sports: Soft", group: "Sports", wet_usable: true },
+        { code: "RH", name: "Racing: Hard", group: "Racing", wet_usable: false },
+        { code: "RM", name: "Racing: Medium", group: "Racing", wet_usable: false },
+        { code: "RS", name: "Racing: Soft", group: "Racing", wet_usable: false },
+        { code: "IM", name: "Intermediate", group: "Wet", wet_usable: true },
+        { code: "W", name: "Heavy-wet", group: "Wet", wet_usable: true },
+        { code: "D", name: "Dirt", group: "Off-road", wet_usable: false }
+      ],
+      brands: [
+        { slug: "porsche", name: "Porsche", logo: "assets/logos/porsche.svg" },
+        { slug: "mazda", name: "Mazda", logo: "assets/logos/mazda.svg" },
+        { slug: "mercedes-amg", name: "Mercedes-AMG", logo: "assets/logos/mercedes-amg.svg" },
+        { slug: "ferrari", name: "Ferrari", logo: "assets/logos/ferrari.svg" },
+        { slug: "nissan", name: "Nissan", logo: "assets/logos/nissan.svg" },
+        { slug: "toyota", name: "Toyota", logo: "assets/logos/toyota.svg" }
+      ],
+      tracks: [
+        { id: "nurburgring-nordschleife", venue: "Nürburgring", layout: "Nordschleife", archetype: "bumpy_kerb", base_top_speed_kmh: 295 },
+        { id: "nurburgring-24h", venue: "Nürburgring", layout: "24h", archetype: "bumpy_kerb", base_top_speed_kmh: 290 },
+        { id: "nurburgring-gp", venue: "Nürburgring", layout: "GP", archetype: "technical", base_top_speed_kmh: 270 },
+        { id: "spa-francorchamps", venue: "Circuit de Spa-Francorchamps", layout: "Full Course", archetype: "high_speed", base_top_speed_kmh: 285 }
+      ],
+      cars: [
+        { id: "porsche-911-rsr-17", name: "Porsche 911 RSR (991) '17", brand_slug: "porsche", class: "Gr.3", drivetrain: "MR", stock_pp: 734, image: "assets/cars/porsche-911-rsr-17.webp", min_ride_height_mm: { front: 55, rear: 60 }, base_downforce: { front: 300, rear: 450 } },
+        { id: "mazda-rx-vision-gt3-concept", name: "Mazda RX-VISION GT3 CONCEPT", brand_slug: "mazda", class: "Gr.3", drivetrain: "FR", stock_pp: 732, image: "assets/cars/mazda-rx-vision-gt3-concept.webp", min_ride_height_mm: { front: 55, rear: 60 }, base_downforce: { front: 300, rear: 450 } },
+        { id: "mercedes-amg-gt3-20", name: "Mercedes-AMG GT3 '20", brand_slug: "mercedes-amg", class: "Gr.3", drivetrain: "FR", stock_pp: 730, image: "assets/cars/mercedes-amg-gt3-20.webp", min_ride_height_mm: { front: 60, rear: 65 }, base_downforce: { front: 290, rear: 440 } },
+        { id: "ferrari-458-italia-gt3-13", name: "Ferrari 458 Italia GT3 '13", brand_slug: "ferrari", class: "Gr.3", drivetrain: "MR", stock_pp: 727, image: "assets/cars/ferrari-458-italia-gt3-13.webp", min_ride_height_mm: { front: 55, rear: 60 }, base_downforce: { front: 280, rear: 420 } },
+        { id: "nissan-gt-r-nismo-gt3-18", name: "Nissan GT-R NISMO GT3 '18", brand_slug: "nissan", class: "Gr.3", drivetrain: "FR", stock_pp: 725, image: "assets/cars/nissan-gt-r-nismo-gt3-18.webp", min_ride_height_mm: { front: 60, rear: 65 }, base_downforce: { front: 290, rear: 430 } },
+        { id: "toyota-gr-supra-racing-concept-18", name: "Toyota GR Supra Racing Concept '18", brand_slug: "toyota", class: "Gr.3", drivetrain: "FR", stock_pp: 722, image: "assets/cars/toyota-gr-supra-racing-concept-18.webp", min_ride_height_mm: { front: 60, rear: 65 }, base_downforce: { front: 285, rear: 425 } }
+      ],
+      archetypes: {
+        high_speed: { ride_height_offset_mm: 0, arb_offset: 1, top_speed_factor: 1.08, downforce_offset: -30 },
+        technical: { ride_height_offset_mm: 0, arb_offset: 0, top_speed_factor: 1.05, downforce_offset: 30 },
+        bumpy_kerb: { ride_height_offset_mm: 12, arb_offset: -1, top_speed_factor: 1.07, downforce_offset: 10 }
+      },
+      weatherOffsets: {
+        dry: { ride_height_mm: 0, freq_hz: 0.0, arb: 0, lsd_accel: 0, brake_balance: 0 },
+        damp_im: { ride_height_mm: 6, freq_hz: -0.25, arb: -1, lsd_accel: -5, brake_balance: -1 },
+        heavy_wet: { ride_height_mm: 12, freq_hz: -0.45, arb: -2, lsd_accel: -8, brake_balance: -2 }
+      }
+    };
 
-const plain=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-// one word per BASE entry, in order: skips it if events.json already covers it
-const KEYS="gobekli,sumerian|sumer,egypt,indus,minoan,shang,olmec,akkadian,babylon,assyrian,persian,alexander,maurya,qin,roman empire,byzantine,umayyad,charlemagne,mongol,ottoman,aztec,inca,mughal".split(",").map(k=>"(?:"+k+")");
+    const state = { tab: "tracks", selectedTrack: "nurburgring-nordschleife" };
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const byHighestPP = (a, b) => b.stock_pp - a.stock_pp;
 
-async function photo(ev){
-  const api="https://en.wikipedia.org/w/api.php?origin=*&action=query&format=json&prop=pageimages|extracts&exintro=1&explaintext=1&exsentences=4&exlimit=max&piprop=thumbnail&pithumbsize=640&redirects=1&";
-  let name=ev.wiki||ev.title.replace(/\(.*?\)|—.*$/g,"").trim();
-  if(ev.type==="Pope"&&!/pope|saint/i.test(name))name="Pope "+name;
-  let out={src:ev.image};
-  for(const q of["titles=","generator=search&gsrlimit=3&gsrsearch="]){
-    const d=await(await fetch(api+q+encodeURIComponent(name))).json();
-    const p=Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index).find(p=>p.thumbnail||p.extract);
-    if(p){out={src:ev.image||p.thumbnail?.source,text:p.extract};break}
-  }
-  return out;
-}
-const seen=new IntersectionObserver(es=>es.forEach(async e=>{
-  if(!e.isIntersecting)return;
-  seen.unobserve(e.target);
-  const img=e.target.querySelector("img");
-  try{
-    const {src,text}=await photo(e.target.ev);
-    if(text&&text.length>(e.target.ev.summary||"").length)e.target.querySelector("p").textContent=text;
-    if(src){img.src=src;return}
-  }catch{}
-  img.remove();
-}),{rootMargin:"400px"});
-
-function go(i,jump=true){
-  const c=$("list").children;
-  i=Math.max(0,Math.min(c.length-1,i));
-  $("slide").value=i;
-  const ev=c[i]?.ev;
-  $("now").textContent=ev?`${i+1} of ${c.length} · ${ev.when||fmt(ev.year)} · ${ev.title}`:"No matches";
-  if(jump&&c[i])c[i].scrollIntoView();
-}
-$("slide").oninput=()=>go(+$("slide").value);
-$("prev").onclick=()=>go(+$("slide").value-1);
-$("next").onclick=()=>go(+$("slide").value+1);
-function around(ev){
-  const n=all.filter(o=>o!==ev&&o.type!==ev.type&&Math.abs(o.year-ev.year)<=60).sort((a,b)=>Math.abs(a.year-ev.year)-Math.abs(b.year-ev.year)).slice(0,3);
-  return n.length?`<p><small>Around this time: ${n.map(o=>esc(o.title)).join("; ")}</small></p>`:"";
-}
-function draw(){
-  const q=$("q").value.toLowerCase();
-  $("list").innerHTML="";
-  all.filter(e=>(type==="All"||e.type===type)&&`${e.title} ${e.summary} ${e.tradition||""}`.toLowerCase().includes(q))
-  .forEach(ev=>{
-    const a=document.createElement("article");
-    a.innerHTML=`<img alt="${esc(ev.title)}"><div class="b"><div class="y">${esc(ev.when||fmt(ev.year))} · ${esc(ev.tradition||ev.type)}</div><h2>${esc(ev.title)}</h2><p>${esc(ev.summary)}</p>${around(ev)}<a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(ev.wiki||ev.title)}" target="_blank">Read more</a></div>`;
-    a.ev=ev;$("list").append(a);seen.observe(a);
-  });
-  $("slide").max=Math.max(0,$("list").children.length-1);
-  go(0,false);
-}
-["All","Religion","Bible","People","Civilization","Empire","War","Ruler","Pope","President"].forEach(t=>{
-  const b=document.createElement("button");
-  b.textContent=t;b.className=t===type?"on":"";
-  b.onclick=()=>{type=t;[...$("chips").children].forEach(c=>c.className=c===b?"on":"");draw();scrollTo(0,0)};
-  $("chips").append(b);
-});
-$("q").oninput=draw;
-
-async function load(){
-  try{
-    const d=await(await fetch("events.json")).json();
-    const mine=(Array.isArray(d)?d:d.events).map(e=>{
-      const v=Object.values(e).filter(x=>typeof x==="string");
-      const has=t=>v.includes(t);
-      const type=has("Empire")?"Empire":has("Civilization")?"Civilization":has("Pope")?"Pope":has("US President")?"President":has("Ruler")?"Ruler":has("Deep Time")?"Deep Time":"Religion";
-      return {...e,year:Number(e.year),type,when:v.find(x=>x.length<40&&/\d.*\b(BCE|CE|century)\b|\b(BCE|CE)\b.*\d/.test(x))};
-    });
-    const titles=mine.map(e=>plain(e.title));
-    all=[...mine,...BASE.filter(b=>!titles.some(t=>new RegExp("\\b"+KEYS[BASE.indexOf(b)]+"\\b").test(t)))];
-  }catch{}
-  try{
-    for(const [year,type,title,wiki,summary,key] of await(await fetch("history.json")).json()){
-      const re=new RegExp("\\b(?:"+key+")\\b");
-      const dup=all.filter(e=>re.test(plain(e.title)));
-      all=all.filter(e=>!dup.includes(e));
-      all.push({year,type,title,wiki,summary,image:dup.find(e=>e.image)?.image});
+    const CAR_ART = `<svg viewBox="0 0 120 52"><path d="M4 38l6-10 22-4 18-12h30l20 14 18 4v10h-12a10 10 0 0 0-20 0H42a10 10 0 0 0-20 0H4z" fill="#b8c0d0"/><circle cx="32" cy="42" r="8" fill="#e63946"/><circle cx="96" cy="42" r="8" fill="#e63946"/></svg>`, WING = `<path d="M6 12h22v4H6zM14 16h4v14h-4z" fill="#e63946"/>`;
+    const esc = v => String(v).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+    const carArt = c => `<div class="hero" data-car="${esc(c.name)}" data-own="${esc(c.image)}"><span>Loading photo…</span></div>`;
+    const strip = h => String(h || "").replace(/<[^>]*>/g, "").trim();
+    const found = {};
+    async function commons(name) {
+      const q = name.replace(/'\d\d|\(.*?\)/g, "").trim();
+      const u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=500&gsrsearch=" + encodeURIComponent(q + " filetype:bitmap");
+      const pages = Object.values((await (await fetch(u)).json()).query?.pages || {}).sort((x, y) => x.index - y.index);
+      const words = q.toLowerCase().split(/\s+/).slice(1);
+      const hit = pages.find(p => words.some(w => p.title.toLowerCase().includes(w)) && !/interior|engine|logo|badge|dashboard/i.test(p.title));
+      return hit && hit.imageinfo[0];
     }
-  }catch{}
-  all.sort((a,b)=>a.year-b.year);
-  unique();draw();
-  await Promise.all([
-    wiki("War",`VALUES ?c{wd:Q178561 wd:Q198} ?x wdt:P31 ?c; wikibase:sitelinks ?n. FILTER(?n>30) ?x wdt:P585|wdt:P580 ?d.`),
-    wiki("Ruler",`?x wikibase:sitelinks ?n. FILTER(?n>70) ?x wdt:P31 wd:Q5; p:P39 ?s. ?s ps:P39 ?o; pq:P580 ?d. ?o wdt:P279* wd:Q116.`)
-  ]);
-  unique();draw();
-}
-// drops repeats by name, ignoring "Pope"/"King" prefixes; the first one wins
-function unique(){
-  const seen=new Set();
-  all=all.filter(e=>{const k=plain(e.title).replace(/^(pope|king|queen|saint) /,"");return !seen.has(k)&&seen.add(k)});
-  all.sort((a,b)=>a.year-b.year);
-}
-async function wiki(type,where){
-  try{
-    const q=`SELECT ?x ?xLabel ?xDescription (MIN(?d) AS ?date) WHERE{${where} SERVICE wikibase:label{bd:serviceParam wikibase:language "en".}} GROUP BY ?x ?xLabel ?xDescription`;
-    const r=await(await fetch("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q))).json();
-    for(const b of r.results.bindings)all.push({type,title:b.xLabel.value,year:parseInt(b.date.value),summary:b.xDescription?.value||""});
-  }catch{$("note").textContent="Some wars or monarchs didn’t load. Refresh to retry."}
-}
-load();
-</script>
-<script src="map.js"></script>
+    async function photo(box) {
+      const name = box.dataset.car;
+      const show = (src, link, credit) => {
+        box.innerHTML = `<img src="${esc(src)}" alt="${esc(name)}">` + (link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(credit)}</a>` : "");
+        box.querySelector("a")?.addEventListener("click", e => e.stopPropagation());
+      };
+      const own = new Image();
+      own.onload = () => show(box.dataset.own);
+      own.onerror = async () => {
+        try {
+          const i = await (found[name] ||= commons(name));
+          if (!i) { box.textContent = name + " · no photo found"; return; }
+          const m = i.extmetadata || {};
+          show(i.thumburl, i.descriptionurl, `Photo: ${strip(m.Artist?.value) || "see source"} · ${strip(m.LicenseShortName?.value)}`);
+        } catch (e) { delete found[name]; box.textContent = name + " · photo did not load"; }
+      };
+      own.src = box.dataset.own;
+    }
+    const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); photo(e.target); } }), { rootMargin: "200px" });
+    new MutationObserver(() => document.querySelectorAll(".hero:not([data-w])").forEach(h => { h.dataset.w = 1; seen.observe(h); })).observe(document.getElementById("app"), { childList: true, subtree: true });
+
+    // [series PP, track words, length]
+    const RACES = `600|Spa|4 laps;600|Nürburgring GP|5 laps;600|Tokyo South Counterclockwise|5 laps;600|Tokyo East Clockwise|12 laps;600|Barcelona Rallycross|6 laps;600|Grand Valley Highway|5 laps;600|Road Atlanta|5 laps;600|Interlagos|5 laps;600|Nordschleife|2 laps;600|Suzuka|4 laps;600|SUGO|6 laps;700|Deep Forest|10 laps;700|Brands Hatch Grand Prix|10 laps;700|Laguna Seca|10 laps;700|Autopolis|10 laps;700|Red Bull Ring|10 laps;700|Dragon Trail Gardens Reverse|10 laps;700|Sarthe|30 minutes;700|Mount Panorama|7 laps;700|Alsace Village|10 laps;700|Spa|8 laps;700|Autumn Ring East|7 laps;800|Spa 24h|60 minutes;800|Sardegna A|15 laps;800|Watkins Glen Long|10 laps;800|Lago Maggiore|10 laps;800|Suzuka|10 laps;800|Sarthe|5 laps;800|Barcelona Grand Prix|10 laps;800|Daytona Road|10 laps;800|Monza|10 laps;800|Dragon Trail Seaside Reverse|10 laps;800|Fuji|10 laps;800|Autumn Ring West|9 laps;900|Sugo|25 laps`
+      .split(";").map(r => { const [pp, track, len] = r.split("|"); return { pp: +pp, track, len, name: `WTC ${pp} ${track}` }; });
+    const plain = v => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const findTrack = words => {
+      const w = plain(words).split(" ");
+      return DATA.tracks.filter(t => w.every(x => plain(t.venue + " " + t.layout).includes(x))).sort((x, y) => (x.venue + x.layout).length - (y.venue + y.layout).length)[0];
+    };
+    const LENGTH = { "Sprint": r => parseInt(r.len) <= 7 && r.len.includes("lap"), "Feature races": r => parseInt(r.len) > 7 && r.len.includes("lap"), "Endurance": r => r.len.includes("min") || parseInt(r.len) >= 20 };
+    const PICKS = {
+      600: "Lancer Gr.4|GT-R Gr.4|WRX Gr.4|Supra Gr.4|911 Cayman GT4|AMG GT4|Atenza Gr.4|M4 Gr.4|TT Cup|Mustang Gr.4",
+      700: "NSX Gr.4|Huracan Gr.4|GT-R Gr.4|Lancer Gr.4|AMG GT4|M4 Gr.4|Supra Gr.4|Cayman GT4|WRX Gr.4|4C Gr.4",
+      800: "911 RSR '17|RX-VISION GT3|AMG GT3 '20|458 GT3|GT-R GT3 '18|Supra Racing Concept|Huracan GT3|R8 LMS|650S GT3|M6 GT3",
+      900: "GT-R GT500|NSX GT500|RC F GT500|Supra GT500|SC430 GT500|GT-R Touring|NSX Concept-GT|SARD SC430|Castrol NSX|Pennzoil GT-R"
+    };
+    const picks = pp => PICKS[pp].split("|").map(k => DATA.cars.find(c => k.split(" ").every(w => plain(c.name).includes(plain(w))))).filter(Boolean).slice(0, 10);
+    function raceCars(r, back) {
+      page(r.name + " · top picks", back);
+      const top = picks(r.pp), box = document.createElement("input"), grid = document.createElement("div");
+      box.className = "search"; box.placeholder = "Search any car"; grid.className = "grid";
+      const draw = () => {
+        const q = plain(box.value || "");
+        grid.innerHTML = "";
+        (q ? DATA.cars.filter(c => plain(c.name).includes(q)).slice(0, 60) : top).forEach((c, i) => {
+          const el = document.createElement("div"); el.className = "card";
+          el.innerHTML = `${carArt(c)}<h4>${q ? "" : "P" + (i + 1) + " · "}${esc(c.name)}</h4><div class="pp">${ppText(c)} · ${esc(c.class)}</div>`;
+          el.onclick = () => renderCarDetail(c, () => raceCars(r, back));
+          grid.appendChild(el);
+        });
+      };
+      box.oninput = draw; draw(); app().append(box, grid);
+    }
+    function raceList(title, list) {
+      page(title, render);
+      cards(list, r => `<h4>${esc(r.name)}</h4><div class="pp">${r.len} · ${r.pp} PP</div>`, r => {
+        const t = findTrack(r.track);
+        if (t) state.selectedTrack = t.id;
+        state.pp = r.pp;
+        raceCars(r, () => raceList(title, list));
+      }, "Search races");
+    }
+
+    const ppText = c => c.stock_pp ? c.stock_pp + " PP" : "PP not listed";
+    const app = () => document.getElementById("app");
+    function cards(items, html, pick, placeholder) {
+      const box = document.createElement("input"), grid = document.createElement("div");
+      box.className = "search"; box.placeholder = placeholder; grid.className = "grid";
+      const draw = () => {
+        grid.innerHTML = "";
+        items.filter(i => (i.name || i.venue + " " + i.layout).toLowerCase().includes(box.value.toLowerCase())).forEach(i => {
+          const el = document.createElement("div");
+          el.className = "card"; el.innerHTML = html(i); el.onclick = () => pick(i); grid.appendChild(el);
+        });
+      };
+      box.oninput = draw; draw(); app().append(box, grid);
+    }
+    function page(title, back) {
+      app().innerHTML = "";
+      if (back) { const x = document.createElement("button"); x.className = "pill"; x.textContent = "← Back"; x.onclick = back; app().appendChild(x); }
+      const h = document.createElement("h2"); h.textContent = title; app().appendChild(h); scrollTo(0, 0);
+    }
+    function carList(title, list, back) {
+      page(title + " (highest PP first)", back);
+      cards(list.slice().sort(byHighestPP), c => `${carArt(c)}<h4>${esc(c.name)}</h4><div class="pp">${ppText(c)} · ${esc(c.class)}</div>`,
+        c => renderCarDetail(c, () => carList(title, list, back)), "Search cars");
+    }
+
+    function generateTune(car, track, targetPP, frontTire, rearTire, weather) {
+      const arch = DATA.archetypes[track.archetype];
+      const wx = DATA.weatherOffsets[weather];
+      const gap = Math.max(0, car.stock_pp - targetPP);
+      let restrictor = 100, ballast = 0, ecu = 100;
+      if (gap > 0) {
+        const rDrop = Math.min(30, Math.round(gap / 1.4));
+        restrictor = clamp(100 - rDrop, 70, 100);
+        let rem = Math.max(0, gap - (100 - restrictor) * 1.4);
+        if (rem > 0) {
+          ballast = clamp(Math.round((rem / 1.1) * 10), 0, 200);
+          rem = Math.max(0, rem - (ballast / 10) * 1.1);
+        }
+        if (rem > 0) ecu = clamp(100 - Math.round(rem), 70, 100);
+      }
+      const baseFreq = ["CH", "CM", "CS"].includes(frontTire)
+        ? 1.9
+        : (["SH", "SM", "SS"].includes(frontTire) ? 2.35 : (["IM", "W"].includes(frontTire) ? 2.75 : 3.15));
+      const baseRh = car.class.startsWith("Gr.") ? 5 : 22;
+      const removable = [
+        { tier: "Racing", part: "Fully Customizable Suspension" },
+        { tier: "Racing", part: "Brake Balance Controller" },
+        { tier: "Semi-Racing", part: "Fully Customizable Computer" },
+        { tier: "Semi-Racing", part: "Fully Customizable LSD" },
+        { tier: "Semi-Racing", part: "Fully Customizable Manual Transmission" }
+      ];
+      if (targetPP < car.stock_pp) {
+        removable.push({ tier: "Club Sports", part: "Power Restrictor" });
+        removable.push({ tier: "Club Sports", part: "Ballast" });
+      }
+      const engine_or_body_reset = (!car.class.startsWith("Gr.") && targetPP >= 650) ? [
+        { tier: "Club Sports", part: "Weight Reduction Stage 1" },
+        { tier: "Semi-Racing", part: "Weight Reduction Stage 2" },
+        { tier: "Racing", part: "Weight Reduction Stage 3" }
+      ] : [];
+      return {
+        car_id: car.id,
+        track_layout_id: track.id,
+        target_pp: targetPP,
+        weather,
+        tires: { front: frontTire, rear: rearTire },
+        power: {
+          ecu_output_pct: ecu,
+          power_restrictor_pct: restrictor,
+          ballast_kg: ballast,
+          ballast_position: ballast > 0 ? (["MR", "RR"].includes(car.drivetrain) ? -15 : 10) : 0
+        },
+        upgrades: { removable, engine_or_body_reset, permanent: [] },
+        suspension: {
+          body_height_mm: {
+            front: car.min_ride_height_mm.front + baseRh + arch.ride_height_offset_mm + wx.ride_height_mm,
+            rear: car.min_ride_height_mm.rear + baseRh + arch.ride_height_offset_mm + wx.ride_height_mm
+          },
+          anti_roll_bar: {
+            front: clamp(5 + arch.arb_offset + wx.arb, 1, 10),
+            rear: clamp(5 + arch.arb_offset + wx.arb, 1, 10)
+          },
+          damping_compression_pct: { front: 35, rear: 35 },
+          damping_expansion_pct: { front: 45, rear: 45 },
+          natural_frequency_hz: {
+            front: Number(Math.max(1.2, baseFreq + wx.freq_hz).toFixed(2)),
+            rear: Number(Math.max(1.2, baseFreq + wx.freq_hz).toFixed(2))
+          },
+          negative_camber_deg: { front: 2.2, rear: 1.5 },
+          toe_angle_deg: { front: 0.0, rear: 0.15 }
+        },
+        differential: {
+          initial_torque: { front: 0, rear: 5 },
+          acceleration_sensitivity: { front: 0, rear: clamp((car.drivetrain === "FF" ? 15 : 20) + wx.lsd_accel, 5, 60) },
+          braking_sensitivity: { front: 0, rear: 40 }
+        },
+        downforce: {
+          front: Math.max(0, car.base_downforce.front + arch.downforce_offset),
+          rear: Math.max(0, car.base_downforce.rear + arch.downforce_offset)
+        },
+        brake_balance: clamp(wx.brake_balance, -5, 5),
+        transmission_auto_top_speed_kmh: Math.round(track.base_top_speed_kmh * arch.top_speed_factor)
+      };
+    }
+
+    function renderCarDetail(car, back) {
+      page(car.name + " · " + ppText(car), back);
+      const box = document.createElement("div");
+      app().appendChild(box);
+      const trackOpts = DATA.tracks.slice().sort((x, y) => (x.venue + x.layout).localeCompare(y.venue + y.layout)).map(t => `<option value="${t.id}" ${t.id === state.selectedTrack ? "selected" : ""}>${t.venue} — ${t.layout}</option>`).join("");
+      const tireOpts = DATA.tires.map(t => `<option value="${t.code}" ${t.code === "RH" ? "selected" : ""}>${t.code} · ${t.name}</option>`).join("");
+      box.innerHTML = `
+        ${carArt(car)}
+        <p>Class: ${car.class} · Drivetrain: ${car.drivetrain}</p>
+        <div class="controls">
+          <label>Track Layout<select id="sel-track">${trackOpts}</select></label>
+          <label>Target PP<select id="sel-pp">${[100,150,200,250,300,350,400,450,500,550,600,650,700,750,800,850,900,950,1000].map(v => `<option value="${v}" ${v === (state.pp || Math.round((car.stock_pp || 700) / 50) * 50) ? "selected" : ""}>${v} PP</option>`).join("")}</select></label>
+          <label>Front Tire<select id="sel-ft">${tireOpts}</select></label>
+          <label>Rear Tire<select id="sel-rt">${tireOpts}</select></label>
+          <label>Weather<select id="sel-wx">
+            <option value="dry">Dry</option>
+            <option value="damp_im">Damp (IM)</option>
+            <option value="heavy_wet">Heavy Wet (W)</option>
+          </select></label>
+        </div>
+        <div id="tune-out"></div>
+      `;
+      const update = () => {
+        const track = DATA.tracks.find(t => t.id === document.getElementById("sel-track").value);
+        const pp = Number(document.getElementById("sel-pp").value) || car.stock_pp;
+        const ft = document.getElementById("sel-ft").value;
+        const rt = document.getElementById("sel-rt").value;
+        const wx = document.getElementById("sel-wx").value;
+        document.getElementById("tune-out").innerHTML = sheet(generateTune(car, track, pp, ft, rt, wx), car);
+      };
+      ["sel-track", "sel-pp", "sel-ft", "sel-rt", "sel-wx"].forEach(id => {
+        document.getElementById(id).addEventListener("input", update);
+        document.getElementById(id).addEventListener("change", update);
+      });
+      update();
+    }
+
+    function sheet(t, car) {
+      const nice = k => k.replace(/_/g, " ");
+      const rows = o => Object.entries(o).map(([k, v]) => `<tr><td>${nice(k)}</td><td>${v && typeof v === "object" ? `F ${v.front} / R ${v.rear}` : v}</td></tr>`).join("");
+      const parts = [...t.upgrades.removable, ...t.upgrades.engine_or_body_reset].map(p => `<tr><td>${p.part}</td><td>${p.tier}</td></tr>`).join("");
+      const short = car.stock_pp && t.target_pp > car.stock_pp ? "<p class='pp'>This target is above stock PP. Add power and weight parts until the game shows it.</p>" : "";
+      return `<p class="pp">Untested starting tune. Check PP in the game.</p>${short}<h2>Upgrades</h2><table>${parts}</table>` +
+        ["power", "suspension", "differential", "downforce"].map(k => `<h2>${nice(k)}</h2><table>${rows(t[k])}</table>`).join("") +
+        `<table>${rows({ brake_balance: t.brake_balance, top_speed_kmh: t.transmission_auto_top_speed_kmh })}</table>`;
+    }
+
+    function render() {
+      state.pp = 0;
+      if (state.tab === "race") {
+        page("Race type");
+        cards([...Object.keys(LENGTH), "WTC 600", "WTC 700", "WTC 800", "WTC 900"].map(name => ({ name })), c => `<h4>${c.name}</h4>`,
+          c => raceList(c.name, RACES.filter(LENGTH[c.name] || (r => c.name === "WTC " + r.pp))), "Search race types");
+      } else if (state.tab === "tracks") {
+        page("All tracks");
+        cards(DATA.tracks.slice().sort((x, y) => (x.venue + x.layout).localeCompare(y.venue + y.layout)), t => `<h4>${esc(t.venue)} ${esc(t.layout)}</h4>`,
+          t => { state.selectedTrack = t.id; carList(`${t.venue} ${t.layout}`, DATA.cars, render); }, "Search tracks");
+      } else if (state.tab === "brands") {
+        page("All brands");
+        cards(DATA.brands.slice().sort((x, y) => x.name.localeCompare(y.name)), b => `<div class="badge">${esc(b.name)}</div>`,
+          b => carList(b.name, DATA.cars.filter(c => c.brand_slug === b.slug), render), "Search brands");
+      } else {
+        page("Car classes");
+        cards([...new Set(DATA.cars.map(c => c.class))].sort().map(name => ({ name })), c => `<h4>${esc(c.name)}</h4>`,
+          c => carList(c.name, DATA.cars.filter(x => x.class === c.name), render), "Search classes");
+      }
+    }
+
+    const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    async function csv(file) {
+      const r = await fetch("https://ddm999.github.io/gt7info/data/db/" + file);
+      if (!r.ok) throw new Error(file);
+      const [head, ...lines] = (await r.text()).trim().split(/\r?\n/).map(l => l.split(",").map(v => v.replace(/^"|"$/g, "")));
+      return lines.map(l => Object.fromEntries(head.map((h, i) => [h, l[i]])));
+    }
+    async function loadRoster() {
+      try {
+        const [cars, makers, courses, groups] = await Promise.all([csv("cars.csv"), csv("maker.csv"), csv("course.csv"), csv("cargrp.csv").catch(() => [])]);
+        const maker = Object.fromEntries(makers.map(m => [m.ID, m.Name]));
+        const group = Object.fromEntries(groups.map(g => [g.ID, g.Group]));
+        const mine = Object.fromEntries(DATA.cars.map(c => [slug(c.name), c]));
+        const brands = {};
+        DATA.cars = cars.filter(c => c.ShortName && maker[c.Maker]).map(c => {
+          const m = maker[c.Maker], name = c.ShortName.startsWith(m) ? c.ShortName : `${m} ${c.ShortName}`, id = slug(name), g = group[c.ID];
+          brands[slug(m)] = { slug: slug(m), name: m };
+          return mine[id] || { id, name, brand_slug: slug(m), class: /^(1|2|3|4|B)$/.test(g) ? "Gr." + g : "Road / other", drivetrain: "not listed", stock_pp: 0,
+            image: `assets/cars/${id}.jpg`, min_ride_height_mm: { front: 60, rear: 65 }, base_downforce: { front: 0, rear: 0 } };
+        });
+        DATA.brands = Object.values(brands);
+        DATA.tracks = courses.filter(t => t.Name).map(t => ({ id: slug(t.Name), venue: t.Name, layout: "",
+          archetype: t.Name.includes("rburgring") ? "bumpy_kerb" : t.IsOval === "1" ? "high_speed" : "technical", base_top_speed_kmh: 285 }));
+        state.selectedTrack = DATA.tracks[0].id;
+        render();
+      } catch (e) {
+        app().insertAdjacentHTML("afterbegin", "<p class='pp'>Full car list did not load. Showing your saved cars.</p>");
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        render();
+      });
+    });
+    render();
+    loadRoster();
+    commons("Ferrari 488 GT3").then(i => {
+      if (!i) return;
+      document.querySelector('[data-tab="class"] svg').outerHTML = `<img class="gt3" src="${esc(i.thumburl)}" alt="Ferrari GT3 car">`;
+      const m = i.extmetadata || {};
+      document.body.insertAdjacentHTML("beforeend", `<p style="text-align:center;font-size:.65rem"><a style="color:#8c95a8" href="${esc(i.descriptionurl)}">Class tab photo: ${esc(strip(m.Artist?.value))} · ${esc(strip(m.LicenseShortName?.value))}</a></p>`);
+    }).catch(() => {});
+  </script>
 </body>
 </html>
